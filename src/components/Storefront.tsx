@@ -39,11 +39,12 @@ export function Storefront() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Dummy Home Eye-Test booking state
-  const [bookingCity, setBookingCity] = useState("Dubai");
-  const [bookingName, setBookingName] = useState("");
-  const [bookingPhone, setBookingPhone] = useState("");
-  const [bookingSubmitted, setBookingSubmitted] = useState(false);
+  // Standard Contact Form state
+  const [contactName, setContactName] = useState("");
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
+  const [contactMessage, setContactMessage] = useState("");
+  const [contactSubmitted, setContactSubmitted] = useState(false);
 
   // Newsletter state
   const [newsletterEmail, setNewsletterEmail] = useState("");
@@ -72,12 +73,19 @@ export function Storefront() {
     });
   }, [activeCategory, activeShade, searchQuery]);
 
+  const sunglassesProducts = useMemo(
+    () => PRODUCTS.filter((p) => p.category === "sunglasses").slice(0, 4),
+    []
+  );
   const clearLensProducts = useMemo(
     () => PRODUCTS.filter((p) => p.category === "clear-lenses"),
     []
   );
   const beautyAndPerfumeProducts = useMemo(
-    () => PRODUCTS.filter((p) => p.category === "beauty" || p.category === "perfumes"),
+    () =>
+      PRODUCTS.filter(
+        (p) => p.category === "beauty" || p.category === "perfumes"
+      ).slice(0, 4),
     []
   );
 
@@ -252,14 +260,7 @@ export function Storefront() {
           </a>
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-600 lg:flex">
-            <a
-              href="#catalog"
-              onClick={() => {
-                setActiveCategory("sunglasses");
-                setActiveShade("all");
-              }}
-              className="transition hover:text-[#1649D8]"
-            >
+            <a href="#sunglasses" className="transition hover:text-[#1649D8]">
               Sunglasses
             </a>
             <a
@@ -285,13 +286,13 @@ export function Storefront() {
               Beauty &amp; Perfumes
             </a>
             <a
-              href="#eye-test"
+              href="#contact"
               className="inline-flex items-center gap-1.5 rounded-full bg-[#1649D8]/10 px-3.5 py-1.5 text-xs font-semibold text-[#1649D8] transition hover:bg-[#1649D8] hover:text-white"
             >
               <span className="material-symbols-outlined text-[15px]">
-                home_health
+                mail
               </span>
-              Home Eye-Test
+              Contact Us
             </a>
           </nav>
 
@@ -349,7 +350,7 @@ export function Storefront() {
           <div className="flex flex-col items-start gap-6 lg:col-span-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#1649D8]/20 bg-[#1649D8]/5 px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[#1649D8] uppercase">
               <span className="h-2 w-2 rounded-full bg-[#1649D8]" />
-              Home Optical Studio • Dubai
+              Home Optical Store • UAE
             </span>
 
             <h1 className="font-display-hero text-4xl leading-[1.08] font-bold tracking-tight text-[#0B132B] sm:text-5xl lg:text-[58px]">
@@ -362,7 +363,7 @@ export function Storefront() {
             <p className="max-w-lg text-base leading-relaxed text-slate-600">
               Architectural designer sunglasses, ophthalmologist-approved daily
               lenses, natural colored lenses, and curated Arabian beauty —
-              delivered across the UAE with at-home optical care.
+              delivered express across the UAE.
             </p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -376,13 +377,13 @@ export function Storefront() {
                 </span>
               </a>
               <a
-                href="#eye-test"
+                href="#contact"
                 className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-xs font-bold tracking-widest text-[#0B132B] uppercase transition hover:border-[#1649D8] hover:text-[#1649D8]"
               >
                 <span className="material-symbols-outlined text-[18px]">
-                  calendar_month
+                  support_agent
                 </span>
-                <span>Book Home Eye-Test</span>
+                <span>Contact Us</span>
               </a>
             </div>
 
@@ -479,7 +480,7 @@ export function Storefront() {
                     href="#clear-lenses"
                     className="inline-flex items-center gap-1 text-xs font-bold text-white hover:underline"
                   >
-                    <span>Configure Prescription</span>
+                    <span>Explore Medical Lenses</span>
                     <span className="material-symbols-outlined text-[15px]">
                       arrow_forward
                     </span>
@@ -584,7 +585,6 @@ export function Storefront() {
           ))}
         </div>
 
-        {/* BRAND STRIP */}
         <div className="mt-8 flex items-center justify-between gap-8 overflow-x-auto rounded-2xl border border-slate-200/60 bg-white/70 px-6 py-4 no-scrollbar">
           {BRANDS.map((brand) => (
             <span
@@ -597,7 +597,7 @@ export function Storefront() {
         </div>
       </section>
 
-      {/* 4. DUO EDITORIAL CAMPAIGN BANNERS */}
+      {/* 4. DUO EDITORIAL CAMPAIGN BANNERS #1 */}
       <section className="mx-auto max-w-[1380px] px-5 py-8 sm:px-8">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <a
@@ -610,7 +610,7 @@ export function Storefront() {
               alt="Find Your Signature Shade"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0B132B]/85 via-[#1649D8]/30 to-transparent p-7 flex flex-col justify-end">
+            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-r from-[#0B132B]/85 via-[#1649D8]/30 to-transparent p-7">
               <span className="w-fit rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold tracking-widest text-white uppercase backdrop-blur-md">
                 Lens Studio
               </span>
@@ -627,26 +627,25 @@ export function Storefront() {
           </a>
 
           <a
-            href="#catalog"
-            onClick={() => setActiveCategory("sunglasses")}
+            href="#sunglasses"
             className="group relative aspect-[2.3/1] overflow-hidden rounded-3xl bg-[#0B132B] shadow-lg"
           >
             <img
               src={BANNERS.shadeBanner2}
-              alt="Celebrate In Colour"
+              alt="Titanium & Acetate Eyewear"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0B132B]/85 via-[#1649D8]/30 to-transparent p-7 flex flex-col justify-end">
+            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-r from-[#0B132B]/85 via-[#1649D8]/30 to-transparent p-7">
               <span className="w-fit rounded-full bg-[#1649D8] px-3 py-1 text-[10px] font-bold tracking-widest text-white uppercase">
-                Seasonal Edit
+                New Season Drop
               </span>
               <h3 className="mt-2 font-headline-md text-2xl font-bold text-white">
-                Colour Your Vision.
+                Architectural Sunglasses.
               </h3>
               <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#93C5FD] group-hover:text-white">
-                <span>Shop New Arrivals</span>
+                <span>Shop Polarized Frames</span>
                 <span className="material-symbols-outlined text-[16px] transition group-hover:translate-x-1">
-                  palette
+                  arrow_forward
                 </span>
               </span>
             </div>
@@ -654,7 +653,7 @@ export function Storefront() {
         </div>
       </section>
 
-      {/* 5. INTERACTIVE MAIN CATALOG & SHADE FILTER */}
+      {/* 5. INTERACTIVE MAIN CATALOG & SHADE FILTER (UP TO 12 PRODUCTS) */}
       <section id="catalog" className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -725,7 +724,7 @@ export function Storefront() {
         )}
 
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredProducts.slice(0, 8).map(renderProductCard)}
+          {filteredProducts.slice(0, 12).map(renderProductCard)}
         </div>
 
         {filteredProducts.length === 0 && (
@@ -748,7 +747,41 @@ export function Storefront() {
         )}
       </section>
 
-      {/* 6. PROMOTIONAL SPLIT CAMPAIGN BANNERS */}
+      {/* 6. DEDICATED DESIGNER SUNGLASSES BANNER + 4-COLUMN SHOWCASE */}
+      <section
+        id="sunglasses"
+        className="mx-auto max-w-[1380px] px-5 py-10 sm:px-8"
+      >
+        <div className="group relative mb-8 overflow-hidden rounded-3xl bg-[#0B132B] shadow-xl">
+          <div className="relative aspect-[3.2/1] min-h-[200px] w-full overflow-hidden">
+            <img
+              src={BANNERS.eyewearLuxury}
+              alt="Designer Sunglasses Collection"
+              className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 flex items-center bg-gradient-to-r from-[#0B132B]/90 via-[#0B132B]/50 to-transparent p-8 md:p-12">
+              <div className="max-w-lg text-white">
+                <span className="rounded-full bg-[#1649D8] px-3 py-1 text-[10px] font-bold tracking-widest uppercase">
+                  Velo Eyewear Studio
+                </span>
+                <h2 className="mt-3 font-headline-lg text-2xl font-bold sm:text-4xl">
+                  Designer Polarized Sunglasses
+                </h2>
+                <p className="mt-2 text-sm text-slate-200">
+                  Crafted with brushed titanium, sculpted Italian acetate, and
+                  UV400 optical-grade sun protection.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {sunglassesProducts.map(renderProductCard)}
+        </div>
+      </section>
+
+      {/* 7. PROMOTIONAL SPLIT CAMPAIGN BANNERS #2 */}
       <section className="mx-auto max-w-[1380px] px-5 py-8 sm:px-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="group relative aspect-[2.1/1] overflow-hidden rounded-3xl bg-[#0B132B] shadow-xl">
@@ -757,7 +790,7 @@ export function Storefront() {
               alt="Seasonal Optical Offers Up to 50% Off"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/35 to-transparent p-7 flex flex-col justify-end">
+            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/35 to-transparent p-7">
               <span className="w-fit rounded-full bg-[#1649D8] px-3 py-1 text-[10px] font-bold tracking-widest text-white uppercase">
                 Limited Seasonal Offer
               </span>
@@ -785,7 +818,7 @@ export function Storefront() {
               alt="Signature Beauty & Oud Edit"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/35 to-transparent p-7 flex flex-col justify-end">
+            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/35 to-transparent p-7">
               <span className="w-fit rounded-full bg-[#0284C7] px-3 py-1 text-[10px] font-bold tracking-widest text-white uppercase">
                 Exclusive Curation
               </span>
@@ -793,7 +826,7 @@ export function Storefront() {
                 The Luxury Beauty &amp; Oud Edit
               </h3>
               <p className="mt-1 text-xs text-slate-200">
-                Handpicked silk lashes, brushes, and rare Arabian scents.
+                Handpicked silk lashes, accessories, and rare Arabian scents.
               </p>
               <a
                 href="#beauty-perfumes"
@@ -809,7 +842,7 @@ export function Storefront() {
         </div>
       </section>
 
-      {/* 7. DEDICATED CLEAR & MEDICAL LENSES SECTION */}
+      {/* 8. DEDICATED CLEAR & MEDICAL LENSES SECTION */}
       <section
         id="clear-lenses"
         className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8"
@@ -821,7 +854,7 @@ export function Storefront() {
               alt="Prescription Clear Contact Lenses"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0B132B]/90 via-[#1649D8]/50 to-transparent p-8 md:p-12 flex items-center">
+            <div className="absolute inset-0 flex items-center bg-gradient-to-r from-[#0B132B]/90 via-[#1649D8]/50 to-transparent p-8 md:p-12">
               <div className="max-w-lg text-white">
                 <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold tracking-widest uppercase backdrop-blur-md">
                   Ophthalmologist Approved
@@ -843,7 +876,7 @@ export function Storefront() {
         </div>
       </section>
 
-      {/* 8. DEDICATED LASHES, BEAUTY & ARABIAN PERFUMES SECTION */}
+      {/* 9. DEDICATED LASHES, BEAUTY & ARABIAN PERFUMES SECTION */}
       <section
         id="beauty-perfumes"
         className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8"
@@ -873,10 +906,10 @@ export function Storefront() {
           <div className="group relative aspect-[2.3/1] overflow-hidden rounded-3xl bg-[#0B132B] shadow-md">
             <img
               src={BANNERS.lashesBanner1}
-              alt="Handcrafted Silk Lashes"
+              alt="Handcrafted Silk Lashes & Oud"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/80 via-transparent to-transparent p-6 flex items-end">
+            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#0B132B]/80 via-transparent to-transparent p-6">
               <div>
                 <p className="text-[10px] font-bold tracking-widest text-[#93C5FD] uppercase">
                   Handcrafted Silks
@@ -891,10 +924,10 @@ export function Storefront() {
           <div className="group relative aspect-[2.3/1] overflow-hidden rounded-3xl bg-[#0B132B] shadow-md">
             <img
               src={BANNERS.lashesBanner2}
-              alt="Magnetic & Everyday Lashes"
+              alt="Luminous Eye & Beauty Studio"
               className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/80 via-transparent to-transparent p-6 flex items-end">
+            <div className="absolute inset-0 flex items-end bg-gradient-to-t from-[#0B132B]/80 via-transparent to-transparent p-6">
               <div>
                 <p className="text-[10px] font-bold tracking-widest text-[#93C5FD] uppercase">
                   Artisanal Scents &amp; Beauty
@@ -912,133 +945,156 @@ export function Storefront() {
         </div>
       </section>
 
-      {/* 9. SIGNATURE DARK BENTO: HOME EYE-TEST CONCIERGE */}
+      {/* 10. STANDARD CONTACT US SECTION */}
       <section
-        id="eye-test"
+        id="contact"
         className="mx-auto max-w-[1380px] px-5 py-12 sm:px-8"
       >
         <div className="relative overflow-hidden rounded-[32px] bg-[#0B132B] p-8 text-white shadow-2xl sm:p-12 lg:p-16">
           <div className="pointer-events-none absolute -top-20 -right-20 h-96 w-96 rounded-full bg-[#1649D8]/40 blur-3xl" />
 
           <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-5">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-[11px] font-bold tracking-widest text-[#93C5FD] uppercase">
                 <span className="material-symbols-outlined text-[15px]">
-                  home_health
+                  mail
                 </span>
-                Signature Home Optical Service
+                Get In Touch
               </span>
               <h2 className="mt-4 font-headline-lg text-3xl leading-tight font-bold sm:text-4xl">
-                Optometrist Visits at Your Doorstep.
+                Contact Home Optical
               </h2>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-300">
-                Skip the clinic queue. Our certified optometrists arrive at your
-                home or office with precision diagnostic tools and a curated
-                tray of frames to try on in person.
+              <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                Have a question about an order, prescription lenses, or frame
+                availability? Send us a message and our customer care team will
+                get back to you shortly.
               </p>
 
-              <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-                <div className="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
-                  <span className="material-symbols-outlined text-[#38BDF8]">
-                    schedule
+              <div className="mt-8 space-y-4 text-sm text-slate-300">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#38BDF8]">
+                    <span className="material-symbols-outlined text-[20px]">
+                      call
+                    </span>
                   </span>
-                  <p className="mt-2 text-xs font-bold">30-Min Exam</p>
-                  <p className="text-[11px] text-slate-400">Digital Rx Report</p>
+                  <div>
+                    <p className="text-[11px] text-slate-400 uppercase">Phone</p>
+                    <p className="font-semibold text-white">+971 50 000 0000</p>
+                  </div>
                 </div>
-                <div className="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
-                  <span className="material-symbols-outlined text-[#38BDF8]">
-                    eyeglasses
+
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#38BDF8]">
+                    <span className="material-symbols-outlined text-[20px]">
+                      mail
+                    </span>
                   </span>
-                  <p className="mt-2 text-xs font-bold">15+ Frames</p>
-                  <p className="text-[11px] text-slate-400">Home Try-On Kit</p>
+                  <div>
+                    <p className="text-[11px] text-slate-400 uppercase">Email</p>
+                    <p className="font-semibold text-white">
+                      hello@homeoptical.example
+                    </p>
+                  </div>
                 </div>
-                <div className="col-span-2 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10 sm:col-span-1">
-                  <span className="material-symbols-outlined text-[#38BDF8]">
-                    verified_user
+
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#38BDF8]">
+                    <span className="material-symbols-outlined text-[20px]">
+                      location_on
+                    </span>
                   </span>
-                  <p className="mt-2 text-xs font-bold">Free Booking</p>
-                  <p className="text-[11px] text-slate-400">With Any Order</p>
+                  <div>
+                    <p className="text-[11px] text-slate-400 uppercase">
+                      Showroom (Demo)
+                    </p>
+                    <p className="font-semibold text-white">
+                      Demo Optical Tower, Sheikh Zayed Rd, Dubai, UAE
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="rounded-3xl bg-white p-6 text-[#0B132B] shadow-xl sm:p-8 lg:col-span-6">
-              {bookingSubmitted ? (
-                <div className="py-8 text-center">
+            <div className="rounded-3xl bg-white p-6 text-[#0B132B] shadow-xl sm:p-8 lg:col-span-7">
+              {contactSubmitted ? (
+                <div className="py-10 text-center">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#1649D8]/10 text-[#1649D8]">
                     <span className="material-symbols-outlined text-[30px]">
                       check_circle
                     </span>
                   </div>
                   <h3 className="mt-4 font-headline-md text-xl font-bold">
-                    Appointment Request Received
+                    Message Sent Successfully
                   </h3>
                   <p className="mt-2 text-sm text-slate-500">
-                    Thank you, {bookingName || "Guest"}. Our demo concierge in{" "}
-                    <strong>{bookingCity}</strong> will confirm via{" "}
-                    {bookingPhone || "+971 50 000 0000"}.
+                    Thank you, {contactName || "Guest"}. We have received your
+                    inquiry and will reply to{" "}
+                    <strong>{contactEmail || "your email"}</strong> shortly.
                   </p>
                   <button
                     type="button"
                     onClick={() => {
-                      setBookingSubmitted(false);
-                      setBookingName("");
-                      setBookingPhone("");
+                      setContactSubmitted(false);
+                      setContactName("");
+                      setContactEmail("");
+                      setContactPhone("");
+                      setContactMessage("");
                     }}
                     className="mt-6 rounded-full bg-[#1649D8] px-6 py-2.5 text-xs font-bold text-white"
                   >
-                    Book Another Slot
+                    Send Another Message
                   </button>
                 </div>
               ) : (
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
-                    setBookingSubmitted(true);
-                    showToast("Home Eye-Test slot requested!");
+                    setContactSubmitted(true);
+                    showToast("Your message has been sent!");
                   }}
                   className="flex flex-col gap-4"
                 >
                   <h3 className="font-headline-md text-lg font-bold">
-                    Request a Home Visit (Demo)
+                    Send Us a Message
                   </h3>
-                  <div className="flex gap-2">
-                    {["Dubai", "Abu Dhabi", "Sharjah"].map((city) => (
-                      <button
-                        key={city}
-                        type="button"
-                        onClick={() => setBookingCity(city)}
-                        className={`flex-1 rounded-xl py-2 text-xs font-bold transition ${
-                          bookingCity === city
-                            ? "bg-[#1649D8] text-white"
-                            : "bg-[#F4F7FB] text-slate-600 hover:bg-slate-200"
-                        }`}
-                      >
-                        {city}
-                      </button>
-                    ))}
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <input
+                      type="text"
+                      required
+                      value={contactName}
+                      onChange={(e) => setContactName(e.target.value)}
+                      placeholder="Full Name"
+                      className="rounded-xl border border-slate-200 bg-[#F4F7FB] px-4 py-3 text-sm focus:border-[#1649D8] focus:bg-white focus:outline-none"
+                    />
+                    <input
+                      type="email"
+                      required
+                      value={contactEmail}
+                      onChange={(e) => setContactEmail(e.target.value)}
+                      placeholder="Email Address"
+                      className="rounded-xl border border-slate-200 bg-[#F4F7FB] px-4 py-3 text-sm focus:border-[#1649D8] focus:bg-white focus:outline-none"
+                    />
                   </div>
                   <input
-                    type="text"
-                    required
-                    value={bookingName}
-                    onChange={(e) => setBookingName(e.target.value)}
-                    placeholder="Full Name (e.g., Alex Morgan)"
+                    type="tel"
+                    value={contactPhone}
+                    onChange={(e) => setContactPhone(e.target.value)}
+                    placeholder="Phone Number (Optional)"
                     className="rounded-xl border border-slate-200 bg-[#F4F7FB] px-4 py-3 text-sm focus:border-[#1649D8] focus:bg-white focus:outline-none"
                   />
-                  <input
-                    type="tel"
+                  <textarea
+                    rows={4}
                     required
-                    value={bookingPhone}
-                    onChange={(e) => setBookingPhone(e.target.value)}
-                    placeholder="UAE Mobile (+971 50 000 0000)"
+                    value={contactMessage}
+                    onChange={(e) => setContactMessage(e.target.value)}
+                    placeholder="How can we help you?"
                     className="rounded-xl border border-slate-200 bg-[#F4F7FB] px-4 py-3 text-sm focus:border-[#1649D8] focus:bg-white focus:outline-none"
                   />
                   <button
                     type="submit"
                     className="mt-1 w-full rounded-xl bg-[#1649D8] py-3.5 text-xs font-bold tracking-widest text-white uppercase shadow-lg shadow-[#1649D8]/25 transition hover:bg-[#0F339C]"
                   >
-                    Confirm Home Eye-Test
+                    Send Message
                   </button>
                 </form>
               )}
@@ -1047,7 +1103,7 @@ export function Storefront() {
         </div>
       </section>
 
-      {/* 10. SPLIT FAQ SECTION */}
+      {/* 11. SPLIT FAQ SECTION */}
       <section className="mx-auto max-w-[1380px] px-5 pt-6 pb-20 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -1059,7 +1115,7 @@ export function Storefront() {
             </h2>
             <p className="mt-3 text-sm text-slate-600">
               Need help reading your optical prescription or picking the right
-              lens diameter? Reach out to our demo concierge.
+              lens diameter? Reach out to our customer care team.
             </p>
             <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-5">
               <p className="text-xs font-bold tracking-wider text-slate-400 uppercase">
@@ -1127,8 +1183,7 @@ export function Storefront() {
               </div>
               <p className="mt-4 text-sm leading-relaxed text-slate-400">
                 Modern optical boutique specializing in authentic designer
-                eyewear, prescription lenses, Arabian beauty, and at-home vision
-                care across the UAE.
+                eyewear, prescription lenses, and Arabian beauty across the UAE.
               </p>
             </div>
 
@@ -1138,7 +1193,7 @@ export function Storefront() {
               </h4>
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
-                  <a href="#catalog" className="transition hover:text-white">
+                  <a href="#sunglasses" className="transition hover:text-white">
                     Designer Sunglasses
                   </a>
                 </li>
@@ -1164,8 +1219,8 @@ export function Storefront() {
                   </a>
                 </li>
                 <li>
-                  <a href="#eye-test" className="transition hover:text-white">
-                    Home Eye-Test Booking
+                  <a href="#contact" className="transition hover:text-white">
+                    Contact Us
                   </a>
                 </li>
               </ul>

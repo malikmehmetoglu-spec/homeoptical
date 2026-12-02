@@ -25,8 +25,9 @@ export interface Product {
 
 export const BANNERS = {
   eyewearMain: "/images/hero-eyewear.jpg",
+  eyewearLuxury: "/images/banner-luxury-eyewear.jpg",
   eyewearSilhouette: "/images/prod-rimless.jpg",
-  coloredLens: "/images/prod-lens-hazel.jpg",
+  coloredLens: "/images/prod-lens-gray.jpg",
   clearLens: "/images/prod-clear-lenses.jpg",
   promoSale: "/images/banner-optical-sale.jpg",
   promoBeautyEdit: "/images/banner-beauty-oud.jpg",
@@ -34,9 +35,8 @@ export const BANNERS = {
   lashesBanner1: "/images/banner-beauty-oud.jpg",
   lashesBanner2: "/images/banner-shade-studio.jpg",
   shadeBanner1: "/images/banner-shade-studio.jpg",
-  shadeBanner2: "/images/banner-optical-sale.jpg",
+  shadeBanner2: "/images/banner-luxury-eyewear.jpg",
   perfumeMain: "/images/prod-oud-perfume.jpg",
-  makeupGloss: "/images/banner-beauty-oud.jpg",
 };
 
 export const CATEGORY_TILES: {
@@ -55,7 +55,7 @@ export const CATEGORY_TILES: {
     id: "colored-lenses",
     title: "Colored Lenses",
     subtitle: "120+ Natural Shades",
-    image: "/images/prod-lens-hazel.jpg",
+    image: "/images/prod-lens-gray.jpg",
   },
   {
     id: "clear-lenses",
@@ -72,8 +72,8 @@ export const CATEGORY_TILES: {
   {
     id: "beauty",
     title: "Lashes & Beauty",
-    subtitle: "Silk & Studio Care",
-    image: "/images/banner-beauty-oud.jpg",
+    subtitle: "Silk & Magnetic",
+    image: "/images/prod-lashes.jpg",
   },
   {
     id: "perfumes",
@@ -84,6 +84,7 @@ export const CATEGORY_TILES: {
 ];
 
 export const PRODUCTS: Product[] = [
+  // SUNGLASSES (6)
   {
     id: "velo-drake",
     name: "Velo Drake Aviator",
@@ -134,6 +135,21 @@ export const PRODUCTS: Product[] = [
     image: "/images/banner-optical-sale.jpg",
   },
   {
+    id: "velo-solaris",
+    name: "Velo Solaris Titanium",
+    brand: "VELO EYEWEAR",
+    category: "sunglasses",
+    price: 495,
+    originalPrice: 580,
+    rating: 5.0,
+    reviews: 37,
+    badge: "-15%",
+    subtitle: "Brushed Titanium • Polarized Lens",
+    image: "/images/banner-luxury-eyewear.jpg",
+  },
+
+  // COLORED LENSES (6)
+  {
     id: "jota-gray",
     name: "Jota Luminous Gray",
     brand: "JOTA LENSES",
@@ -145,7 +161,7 @@ export const PRODUCTS: Product[] = [
     reviews: 104,
     badge: "-10%",
     subtitle: "Natural Soft Ring • Monthly",
-    image: "/images/banner-shade-studio.jpg",
+    image: "/images/prod-lens-gray.jpg",
   },
   {
     id: "jota-ocre",
@@ -199,8 +215,23 @@ export const PRODUCTS: Product[] = [
     reviews: 44,
     badge: "Signature",
     subtitle: "Cool Ocean Hue • UV Protection",
+    image: "/images/prod-lens-gray.jpg",
+  },
+  {
+    id: "amara-mist",
+    name: "Amara Silver Mist",
+    brand: "AMARA",
+    category: "colored-lenses",
+    shade: "gray",
+    price: 110,
+    originalPrice: 130,
+    rating: 4.8,
+    reviews: 36,
+    subtitle: "Ultra-Soft Perimeter • Daily Comfort",
     image: "/images/banner-shade-studio.jpg",
   },
+
+  // CLEAR & MEDICAL LENSES (4)
   {
     id: "acuvue-oasys-max",
     name: "Oasys Max 1-Day Astigmatism",
@@ -248,6 +279,8 @@ export const PRODUCTS: Product[] = [
     subtitle: "Breathable Silicone Hydrogel",
     image: "/images/banner-clear-vision.jpg",
   },
+
+  // BEAUTY & LASHES (3)
   {
     id: "home-lash-trio",
     name: "Home Silk Lash Trio",
@@ -259,10 +292,23 @@ export const PRODUCTS: Product[] = [
     reviews: 39,
     badge: "-35%",
     subtitle: "2 Natural Corner + 1 Magnetic Set",
-    image: "/images/banner-beauty-oud.jpg",
+    image: "/images/prod-lashes.jpg",
   },
   {
-    id: "home-brush-set",
+    id: "home-bella-lashes",
+    name: "Soft Bella Silk Lashes",
+    brand: "HOME BEAUTY",
+    category: "beauty",
+    price: 59,
+    originalPrice: 95,
+    rating: 4.8,
+    reviews: 42,
+    badge: "Bestseller",
+    subtitle: "Featherlight Everyday Volume",
+    image: "/images/prod-lashes.jpg",
+  },
+  {
+    id: "home-studio-edit",
     name: "Cloud Dancer Studio Edit",
     brand: "HOME BEAUTY",
     category: "beauty",
@@ -270,8 +316,10 @@ export const PRODUCTS: Product[] = [
     rating: 4.8,
     reviews: 27,
     subtitle: "Handcrafted Eye & Lash Essentials",
-    image: "/images/banner-shade-studio.jpg",
+    image: "/images/banner-beauty-oud.jpg",
   },
+
+  // PERFUMES (2)
   {
     id: "dkhon-kashkha",
     name: "Royal Cobalt Oud Reserve",
@@ -322,8 +370,8 @@ export const BRANDS = [
 
 export const FAQS = [
   {
-    q: "How does the Home Eye-Test service work?",
-    a: "Our licensed optometrists visit your home or office anywhere in Dubai, Abu Dhabi, or Sharjah with portable diagnostic equipment. Book a slot above and receive your verified prescription on the spot.",
+    q: "How can I choose the right frame size or lens diameter?",
+    a: "Every eyewear frame and contact lens product page lists exact millimeter dimensions and base curves. You can also message our team via the contact form below for personalized sizing guidance.",
   },
   {
     q: "Are all contact lenses and frames 100% authentic?",
@@ -335,6 +383,6 @@ export const FAQS = [
   },
   {
     q: "Can I order different prescriptions for my left and right eyes?",
-    a: "Absolutely. Our optical concierge confirms your exact SPH, CYL, and Axis values for each eye before dispatch so your vision is crystal clear.",
+    a: "Absolutely. Our optical support team confirms your exact SPH, CYL, and Axis values for each eye before dispatch so your vision is crystal clear.",
   },
 ];
