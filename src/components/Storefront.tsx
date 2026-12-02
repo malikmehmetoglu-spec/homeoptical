@@ -357,22 +357,22 @@ export function Storefront() {
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 lg:h-[calc(100vh-155px)] lg:max-h-[560px] lg:min-h-[410px] lg:grid-cols-12">
           {/* MAIN LARGE VISUAL BANNER */}
           <a
             href="#sunglasses"
-            className="group relative aspect-[4/3.6] overflow-hidden rounded-3xl bg-[#0B132B] shadow-xl sm:aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[470px]"
+            className="group relative aspect-[4/3.6] overflow-hidden rounded-3xl bg-[#0B132B] shadow-xl sm:aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:h-full"
           >
             <img
               src={BANNERS.eyewearMain}
               alt="Home Optical Signature Eyewear"
               className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/25 to-transparent p-6 sm:p-9">
+            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/25 to-transparent p-6 sm:p-8">
               <span className="w-fit rounded-full bg-[#1649D8] px-3.5 py-1 text-[10px] font-bold tracking-[0.18em] text-white uppercase shadow-md">
                 New Season • Dubai
               </span>
-              <h1 className="mt-3 font-display-hero text-3xl leading-none font-bold tracking-tight text-white sm:text-5xl">
+              <h1 className="mt-2.5 font-display-hero text-3xl leading-none font-bold tracking-tight text-white sm:text-4xl xl:text-5xl">
                 Iconic Eyewear.
               </h1>
               <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -390,7 +390,7 @@ export function Storefront() {
           </a>
 
           {/* RIGHT VISUAL BENTO STACK */}
-          <div className="grid grid-cols-2 gap-4 lg:col-span-5 lg:grid-cols-2">
+          <div className="grid grid-cols-2 gap-4 lg:col-span-5 lg:h-full lg:grid-rows-2">
             {/* TOP WIDE CARD: COLORED LENSES */}
             <a
               href="#catalog"
@@ -398,21 +398,21 @@ export function Storefront() {
                 setActiveCategory("colored-lenses");
                 setActiveShade("all");
               }}
-              className="group relative col-span-2 aspect-[16/8.5] overflow-hidden rounded-3xl bg-[#0B132B] shadow-lg lg:aspect-auto lg:min-h-[225px]"
+              className="group relative col-span-2 aspect-[16/8.5] overflow-hidden rounded-3xl bg-[#0B132B] shadow-lg lg:aspect-auto lg:h-full"
             >
               <img
                 src={BANNERS.shadeBanner1}
                 alt="Colored Contact Lenses"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-r from-[#0B132B]/85 via-[#1649D8]/25 to-transparent p-6">
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-r from-[#0B132B]/85 via-[#1649D8]/25 to-transparent p-5">
                 <span className="text-[10px] font-bold tracking-[0.2em] text-[#93C5FD] uppercase">
                   120+ Natural Shades
                 </span>
-                <h2 className="mt-1 font-headline-md text-2xl font-bold text-white">
+                <h2 className="mt-1 font-headline-md text-xl font-bold text-white xl:text-2xl">
                   Colored Lenses
                 </h2>
-                <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-[#93C5FD]">
+                <span className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-[#93C5FD]">
                   <span>Shop Shades</span>
                   <span className="material-symbols-outlined text-[16px] transition group-hover:translate-x-1">
                     arrow_forward
@@ -424,21 +424,21 @@ export function Storefront() {
             {/* BOTTOM LEFT CARD: CLEAR & MEDICAL */}
             <a
               href="#clear-lenses"
-              className="group relative aspect-[4/4.3] overflow-hidden rounded-3xl bg-[#0B132B] shadow-lg lg:aspect-auto lg:min-h-[225px]"
+              className="group relative aspect-[4/4.3] overflow-hidden rounded-3xl bg-[#0B132B] shadow-lg lg:aspect-auto lg:h-full"
             >
               <img
                 src={BANNERS.clearLens}
                 alt="Clear Medical Lenses"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/25 to-transparent p-5">
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/25 to-transparent p-4">
                 <span className="text-[10px] font-bold tracking-widest text-[#93C5FD] uppercase">
                   Daily &amp; Toric
                 </span>
-                <h3 className="mt-0.5 font-headline-sm text-base font-bold text-white sm:text-lg">
+                <h3 className="mt-0.5 font-headline-sm text-base font-bold text-white">
                   Clear Lenses
                 </h3>
-                <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-white/90 group-hover:text-[#93C5FD]">
+                <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-white/90 group-hover:text-[#93C5FD]">
                   <span>Shop Now</span>
                   <span className="material-symbols-outlined text-[14px]">
                     arrow_forward
@@ -450,21 +450,21 @@ export function Storefront() {
             {/* BOTTOM RIGHT CARD: OUD & BEAUTY */}
             <a
               href="#beauty-perfumes"
-              className="group relative aspect-[4/4.3] overflow-hidden rounded-3xl bg-[#0B132B] shadow-lg lg:aspect-auto lg:min-h-[225px]"
+              className="group relative aspect-[4/4.3] overflow-hidden rounded-3xl bg-[#0B132B] shadow-lg lg:aspect-auto lg:h-full"
             >
               <img
                 src={BANNERS.perfumeMain}
                 alt="Luxury Oud & Beauty"
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/25 to-transparent p-5">
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/25 to-transparent p-4">
                 <span className="text-[10px] font-bold tracking-widest text-[#93C5FD] uppercase">
                   Oud &amp; Silks
                 </span>
-                <h3 className="mt-0.5 font-headline-sm text-base font-bold text-white sm:text-lg">
+                <h3 className="mt-0.5 font-headline-sm text-base font-bold text-white">
                   Beauty &amp; Oud
                 </h3>
-                <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-white/90 group-hover:text-[#93C5FD]">
+                <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-white/90 group-hover:text-[#93C5FD]">
                   <span>Explore</span>
                   <span className="material-symbols-outlined text-[14px]">
                     arrow_forward
