@@ -341,159 +341,143 @@ export function Storefront() {
         </div>
       </header>
 
-      {/* 1. ASYMMETRIC SPLIT EDITORIAL HERO + BENTO */}
-      <section className="relative overflow-hidden bg-white pt-10 pb-14 sm:pt-14 sm:pb-20">
-        <div className="pointer-events-none absolute -top-24 right-0 h-[480px] w-[480px] rounded-full bg-[#1649D8]/10 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-0 h-[320px] w-[320px] rounded-full bg-[#38BDF8]/10 blur-3xl" />
+      {/* 1. LUXURY VISUAL BENTO BANNERS HERO (PURE E-COMMERCE) */}
+      <section className="mx-auto max-w-[1380px] px-4 pt-5 pb-10 sm:px-8 sm:pt-7">
+        {/* Mobile Quick Search Bar */}
+        <div className="relative mb-4 md:hidden">
+          <span className="material-symbols-outlined pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-[19px] text-slate-400">
+            search
+          </span>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search sunglasses, lenses, oud..."
+            className="w-full rounded-2xl border border-slate-200 bg-white py-3 pr-4 pl-11 text-sm text-[#0B132B] placeholder:text-slate-400 shadow-sm focus:border-[#1649D8] focus:outline-none"
+          />
+        </div>
 
-        <div className="relative mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12">
-          <div className="flex flex-col items-start gap-6 lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#1649D8]/20 bg-[#1649D8]/5 px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] text-[#1649D8] uppercase">
-              <span className="h-2 w-2 rounded-full bg-[#1649D8]" />
-              Home Optical Store • UAE
-            </span>
-
-            <h1 className="font-display-hero text-4xl leading-[1.08] font-bold tracking-tight text-[#0B132B] sm:text-5xl lg:text-[58px]">
-              Precision Vision.{" "}
-              <span className="bg-gradient-to-r from-[#1649D8] to-[#0284C7] bg-clip-text text-transparent">
-                Iconic Eyewear.
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          {/* MAIN LARGE VISUAL BANNER */}
+          <a
+            href="#sunglasses"
+            className="group relative aspect-[4/3.6] overflow-hidden rounded-3xl bg-[#0B132B] shadow-xl sm:aspect-[16/10] lg:col-span-7 lg:aspect-auto lg:min-h-[470px]"
+          >
+            <img
+              src={BANNERS.eyewearMain}
+              alt="Home Optical Signature Eyewear"
+              className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/25 to-transparent p-6 sm:p-9">
+              <span className="w-fit rounded-full bg-[#1649D8] px-3.5 py-1 text-[10px] font-bold tracking-[0.18em] text-white uppercase shadow-md">
+                New Season • Dubai
               </span>
-            </h1>
-
-            <p className="max-w-lg text-base leading-relaxed text-slate-600">
-              Architectural designer sunglasses, ophthalmologist-approved daily
-              lenses, natural colored lenses, and curated Arabian beauty —
-              delivered express across the UAE.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <a
-                href="#catalog"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1649D8] px-7 py-3.5 text-xs font-bold tracking-widest text-white uppercase shadow-lg shadow-[#1649D8]/25 transition hover:bg-[#0F339C] active:scale-95"
-              >
-                <span>Shop Collection</span>
-                <span className="material-symbols-outlined text-[18px]">
-                  arrow_forward
-                </span>
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-7 py-3.5 text-xs font-bold tracking-widest text-[#0B132B] uppercase transition hover:border-[#1649D8] hover:text-[#1649D8]"
-              >
-                <span className="material-symbols-outlined text-[18px]">
-                  support_agent
-                </span>
-                <span>Contact Us</span>
-              </a>
-            </div>
-
-            <div className="mt-3 grid w-full max-w-lg grid-cols-3 gap-4 border-t border-slate-200 pt-6">
-              <div>
-                <p className="font-headline-md text-2xl font-bold text-[#1649D8]">
-                  120+
-                </p>
-                <p className="text-xs text-slate-500">Luxury Lens Shades</p>
-              </div>
-              <div>
-                <p className="font-headline-md text-2xl font-bold text-[#0B132B]">
-                  Same-Day
-                </p>
-                <p className="text-xs text-slate-500">Dubai Express Delivery</p>
-              </div>
-              <div>
-                <p className="font-headline-md text-2xl font-bold text-[#0B132B]">
-                  100%
-                </p>
-                <p className="text-xs text-slate-500">Authorized Authentic</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-12 gap-4 lg:col-span-6">
-            <div className="group relative col-span-7 overflow-hidden rounded-3xl bg-[#0B132B] shadow-xl">
-              <div className="aspect-[3/4] w-full overflow-hidden">
-                <img
-                  src={BANNERS.eyewearMain}
-                  alt="Home Optical Signature Eyewear"
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl bg-white/90 p-4 backdrop-blur-md">
-                <span className="text-[10px] font-bold tracking-widest text-[#1649D8] uppercase">
-                  Featured Frame
-                </span>
-                <div className="mt-1 flex items-center justify-between">
-                  <p className="font-headline-sm text-sm font-bold text-[#0B132B]">
-                    Velo Drake Aviator
-                  </p>
-                  <span className="text-sm font-bold text-[#1649D8]">
-                    420 AED
+              <h1 className="mt-3 font-display-hero text-3xl leading-none font-bold tracking-tight text-white sm:text-5xl">
+                Iconic Eyewear.
+              </h1>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold tracking-wider text-[#0B132B] uppercase shadow-lg transition group-hover:bg-[#1649D8] group-hover:text-white">
+                  <span>Shop Sunglasses</span>
+                  <span className="material-symbols-outlined text-[16px]">
+                    arrow_forward
                   </span>
-                </div>
+                </span>
+                <span className="rounded-full bg-white/15 px-4 py-2.5 text-xs font-semibold text-white backdrop-blur-md">
+                  Up to 50% Off
+                </span>
               </div>
             </div>
+          </a>
 
-            <div className="col-span-5 flex flex-col gap-4">
-              <div className="group relative flex-1 overflow-hidden rounded-3xl bg-[#F4F7FB] shadow-md">
-                <img
-                  src={BANNERS.coloredLens}
-                  alt="Colored Contact Lenses"
-                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B132B]/75 via-transparent to-transparent" />
-                <div className="absolute right-4 bottom-4 left-4 text-white">
-                  <p className="text-[10px] font-bold tracking-widest text-[#93C5FD] uppercase">
-                    Natural Shades
-                  </p>
-                  <p className="font-headline-sm text-base font-bold">
-                    Colored Lenses
-                  </p>
-                </div>
+          {/* RIGHT VISUAL BENTO STACK */}
+          <div className="grid grid-cols-2 gap-4 lg:col-span-5 lg:grid-cols-2">
+            {/* TOP WIDE CARD: COLORED LENSES */}
+            <a
+              href="#catalog"
+              onClick={() => {
+                setActiveCategory("colored-lenses");
+                setActiveShade("all");
+              }}
+              className="group relative col-span-2 aspect-[16/8.5] overflow-hidden rounded-3xl bg-[#0B132B] shadow-lg lg:aspect-auto lg:min-h-[225px]"
+            >
+              <img
+                src={BANNERS.shadeBanner1}
+                alt="Colored Contact Lenses"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-r from-[#0B132B]/85 via-[#1649D8]/25 to-transparent p-6">
+                <span className="text-[10px] font-bold tracking-[0.2em] text-[#93C5FD] uppercase">
+                  120+ Natural Shades
+                </span>
+                <h2 className="mt-1 font-headline-md text-2xl font-bold text-white">
+                  Colored Lenses
+                </h2>
+                <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-white group-hover:text-[#93C5FD]">
+                  <span>Shop Shades</span>
+                  <span className="material-symbols-outlined text-[16px] transition group-hover:translate-x-1">
+                    arrow_forward
+                  </span>
+                </span>
               </div>
+            </a>
 
-              <div className="group relative flex-1 overflow-hidden rounded-3xl bg-[#1649D8] p-5 text-white shadow-md">
-                <div className="flex h-full flex-col justify-between">
-                  <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold tracking-wider uppercase">
-                      Medical Grade
-                    </span>
-                    <span className="material-symbols-outlined text-[22px] text-[#93C5FD]">
-                      verified
-                    </span>
-                  </div>
-                  <div className="my-3 flex items-center gap-3">
-                    <img
-                      src={BANNERS.clearLens}
-                      alt="Clear Daily Lenses"
-                      className="h-14 w-14 rounded-2xl bg-white object-contain p-1.5"
-                    />
-                    <div>
-                      <p className="font-headline-sm text-sm font-bold">
-                        Daily Clear Lenses
-                      </p>
-                      <p className="text-xs text-blue-100">
-                        Astigmatism &amp; UV Filter
-                      </p>
-                    </div>
-                  </div>
-                  <a
-                    href="#clear-lenses"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-white hover:underline"
-                  >
-                    <span>Explore Medical Lenses</span>
-                    <span className="material-symbols-outlined text-[15px]">
-                      arrow_forward
-                    </span>
-                  </a>
-                </div>
+            {/* BOTTOM LEFT CARD: CLEAR & MEDICAL */}
+            <a
+              href="#clear-lenses"
+              className="group relative aspect-[4/4.3] overflow-hidden rounded-3xl bg-[#0B132B] shadow-lg lg:aspect-auto lg:min-h-[225px]"
+            >
+              <img
+                src={BANNERS.clearLens}
+                alt="Clear Medical Lenses"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/25 to-transparent p-5">
+                <span className="text-[10px] font-bold tracking-widest text-[#93C5FD] uppercase">
+                  Daily &amp; Toric
+                </span>
+                <h3 className="mt-0.5 font-headline-sm text-base font-bold text-white sm:text-lg">
+                  Clear Lenses
+                </h3>
+                <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-white/90 group-hover:text-[#93C5FD]">
+                  <span>Shop Now</span>
+                  <span className="material-symbols-outlined text-[14px]">
+                    arrow_forward
+                  </span>
+                </span>
               </div>
-            </div>
+            </a>
+
+            {/* BOTTOM RIGHT CARD: OUD & BEAUTY */}
+            <a
+              href="#beauty-perfumes"
+              className="group relative aspect-[4/4.3] overflow-hidden rounded-3xl bg-[#0B132B] shadow-lg lg:aspect-auto lg:min-h-[225px]"
+            >
+              <img
+                src={BANNERS.perfumeMain}
+                alt="Luxury Oud & Beauty"
+                className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#0B132B]/90 via-[#0B132B]/25 to-transparent p-5">
+                <span className="text-[10px] font-bold tracking-widest text-[#93C5FD] uppercase">
+                  Oud &amp; Silks
+                </span>
+                <h3 className="mt-0.5 font-headline-sm text-base font-bold text-white sm:text-lg">
+                  Beauty &amp; Oud
+                </h3>
+                <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-white/90 group-hover:text-[#93C5FD]">
+                  <span>Explore</span>
+                  <span className="material-symbols-outlined text-[14px]">
+                    arrow_forward
+                  </span>
+                </span>
+              </div>
+            </a>
           </div>
         </div>
       </section>
 
       {/* 2. VALUE PROPOSITION HIGHLIGHTS BAR */}
-      <section className="mx-auto -mt-6 max-w-[1380px] px-5 sm:px-8">
+      <section className="mx-auto max-w-[1380px] px-4 sm:px-8">
         <div className="grid grid-cols-2 gap-4 rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm md:grid-cols-4 lg:gap-6">
           {[
             {
