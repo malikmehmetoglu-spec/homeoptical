@@ -250,12 +250,12 @@ export function Storefront() {
 
       {/* FLOATING GLASS HEADER */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-[1380px] items-center justify-between gap-4 px-5 sm:px-8">
-          <a href="#" className="flex items-center gap-3">
+        <div className="mx-auto flex h-24 max-w-[1380px] items-center justify-between gap-4 px-5 sm:px-8">
+          <a href="#" className="flex items-center gap-3 py-2">
             <img
               src="/logo.png"
               alt="Home Optical"
-              className="h-12 w-auto object-contain sm:h-14"
+              className="h-14 w-auto object-contain sm:h-16"
             />
           </a>
 
@@ -1174,11 +1174,11 @@ export function Storefront() {
         <div className="mx-auto max-w-[1380px] px-5 py-16 sm:px-8">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
             <div>
-              <div className="inline-block rounded-2xl bg-white p-3">
+              <div className="inline-block rounded-2xl bg-white px-5 py-3.5 shadow-lg">
                 <img
                   src="/logo.png"
                   alt="Home Optical"
-                  className="h-11 w-auto object-contain"
+                  className="h-14 w-auto object-contain"
                 />
               </div>
               <p className="mt-4 text-sm leading-relaxed text-slate-400">
