@@ -15,7 +15,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Roma Opticals | Luxury Beauty & Eyewear UAE",
+  title: "Home Optical | Luxury Beauty & Eyewear UAE",
   description:
     "Exclusive limited-edition beauty shades, rare contact lens colorways, designer sunglasses, and bespoke regional luxury essentials in the UAE.",
 };
