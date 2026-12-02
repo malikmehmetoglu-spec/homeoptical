@@ -1,13 +1,5 @@
-import { Header } from "@/components/Header";
-import { MainContent } from "@/components/MainContent";
-import { Footer } from "@/components/Footer";
+import { Storefront } from "@/components/Storefront";
 
 export default function Home() {
-  return (
-    <>
-      <Header />
-      <MainContent />
-      <Footer />
-    </>
-  );
+  return <Storefront />;
 }
